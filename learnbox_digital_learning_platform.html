@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARNBOX — Learning Made Simple, Learning Made Better</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(79, 70, 229, 0.12)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Kustomisasi Scrollbar Lembut */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Latar Belakang Gradien Elegan ala Canva untuk Halaman Login */
+        .login-bg {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 35%, #f8fafc 70%, #dbeafe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .blob-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.55;
+            z-index: 0;
+            animation: floatBlob 12s infinite alternate ease-in-out;
+        }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -25px) scale(1.06); }
+        }
+
+        /* Animasi Halus Modal & Transisi */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-backdrop {
+            background-color: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Dropdown menu titik tiga */
+        .action-menu {
+            transform-origin: top right;
+            animation: scaleIn 0.15s ease-out;
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-700">
+
+    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== 1. HALAMAN LOGIN (Modern ala Canva) ==================== -->
+    <section id="view-login" class="login-bg min-h-screen w-full flex items-center justify-center p-4 sm:p-6">
+        <!-- Bentuk Geometris Dekoratif Halus -->
+        <div class="blob-shape bg-indigo-300 w-72 h-72 -top-16 -left-16"></div>
+        <div class="blob-shape bg-blue-300 w-80 h-80 -bottom-20 -right-10" style="animation-delay: -4s;"></div>
+        <div class="blob-shape bg-purple-200 w-64 h-64 top-1/2 left-1/3" style="animation-delay: -8s;"></div>
+
+        <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-soft border border-white/80 p-7 sm:p-9 fade-in">
+            <!-- Logo LEARNBOX SVG Kustom -->
+            <div class="flex flex-col items-center text-center mb-7">
+                <div class="mb-4 p-3 rounded-2xl bg-gradient-to-br from-brand-600 to-blue-600 shadow-lg shadow-brand-500/25">
+                    <svg class="w-10 h-10 text-white" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 6L6 15V33L24 42L42 33V15L24 6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="rgba(255,255,255,0.12)"/>
+                        <path d="M6 15L24 24L42 15" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M24 24V42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M16 14.5C18.5 13 21.5 13 24 14.5C26.5 13 29.5 13 32 14.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="24" cy="24" r="3" fill="white"/>
+                    </svg>
+                </div>
+                <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-slate-900">WELCOME TO LEARNBOX</h1>
+                <p class="text-sm text-slate-500 mt-1.5 font-medium">“Learning Made Simple, Learning Made Better”</p>
+            </div>
+
+            <!-- Info Banner Kunjungan Pertama -->
+            <div id="first-visit-banner" class="hidden mb-5 p-3.5 rounded-2xl bg-brand-50 border border-brand-100 flex items-start gap-3">
+                <i data-lucide="sparkles" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
+                <p class="text-xs text-brand-800 leading-relaxed">
+                    <strong>Selamat datang pertama kali!</strong> Klik tombol <strong>Login</strong> untuk langsung membuat akun dan mengatur profil guru Anda.
+                </p>
+            </div>
+
+            <!-- Form Login Guru -->
+            <form id="form-login" class="space-y-4">
+                <div>
+                    <label for="login-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
+                    <div class="relative">
+                        <i data-lucide="user" class="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="login-username" placeholder="Masukkan username guru" autocomplete="username"
+                            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+                    <div class="relative">
+                        <i data-lucide="lock" class="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="password" id="login-password" placeholder="Masukkan password" autocomplete="current-password"
+                            class="w-full pl-11 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition">
+                        <button type="button" id="toggle-login-password" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition" aria-label="Lihat atau sembunyikan password">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="login-remember" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+                        <span class="text-xs sm:text-sm text-slate-600 font-medium">Remember Me</span>
+                    </label>
+                    <button type="button" id="btn-forgot-password" class="text-xs sm:text-sm font-semibold text-brand-600 hover:text-brand-700 hover:underline transition">
+                        Forgot Password?
+                    </button>
+                </div>
+
+                <button type="submit" class="w-full mt-2 py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 active:scale-[0.99] transition flex items-center justify-center gap-2">
+                    <span>Login</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <p class="text-center text-[11px] text-slate-400 mt-6">
+                Penyimpanan aman lokal di browser (localStorage & IndexedDB)
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== 2. HALAMAN PENGATURAN AWAL (Kunjungan Pertama) ==================== -->
+    <section id="view-setup" class="hidden login-bg min-h-screen w-full flex items-center justify-center p-4 sm:p-6">
+        <div class="blob-shape bg-indigo-300 w-72 h-72 -top-16 -right-16"></div>
+        <div class="blob-shape bg-blue-200 w-80 h-80 -bottom-20 -left-10"></div>
+
+        <div class="relative z-10 w-full max-w-lg bg-white/95 backdrop-blur-xl rounded-3xl shadow-soft border border-white/80 p-7 sm:p-9 fade-in">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-3">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Pengaturan Awal Akun Guru
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Lengkapi Profil Anda</h2>
+                <p class="text-sm text-slate-500 mt-1">Data profil dan berkas Anda akan terikat aman pada akun ini.</p>
+            </div>
+
+            <form id="form-setup" class="space-y-4">
+                <!-- Pratinjau Foto Profil -->
+                <div class="flex flex-col items-center mb-2">
+                    <div class="relative group">
+                        <div id="setup-avatar-preview" class="w-24 h-24 rounded-full bg-brand-100 border-4 border-white shadow-md flex items-center justify-center overflow-hidden text-brand-700 font-bold text-2xl">
+                            <span>GR</span>
+                        </div>
+                        <label for="setup-photo-input" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-md cursor-pointer transition">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                        </label>
+                        <input type="file" id="setup-photo-input" accept="image/*" class="hidden">
+                    </div>
+                    <span class="text-xs text-slate-500 mt-2">Klik ikon kamera untuk unggah foto profil (opsional)</span>
+                </div>
+
+                <div>
+                    <label for="setup-fullname" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap Guru <span class="text-rose-500">*</span></label>
+                    <input type="text" id="setup-fullname" required placeholder="Contoh: Budi Santoso, S.Pd."
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="setup-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Username <span class="text-rose-500">*</span></label>
+                        <input type="text" id="setup-username" required placeholder="contoh: budiguru"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition">
+                    </div>
+                    <div>
+                        <label for="setup-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Password <span class="text-rose-500">*</span></label>
+                        <div class="relative">
+                            <input type="password" id="setup-password" required placeholder="Buat password"
+                                class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition">
+                            <button type="button" id="toggle-setup-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full mt-4 py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span>Simpan Profil & Masuk</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MAIN APPLICATION SHELL ==================== -->
+    <div id="view-app" class="hidden min-h-screen flex bg-slate-50">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-30 hidden lg:hidden"></div>
+
+        <!-- SIDEBAR NAVIGASI KIRI -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-white border-r border-slate-200/80 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+            <!-- Brand Header Sidebar -->
+            <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-1.5 rounded-xl bg-gradient-to-br from-brand-600 to-blue-600 shadow-sm">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 6L6 15V33L24 42L42 33V15L24 6Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M6 15L24 24L42 15" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M24 24V42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-base tracking-tight text-slate-900 block leading-none">LEARNBOX</span>
+                        <span class="text-[10px] font-medium text-brand-600">Portal Guru</span>
+                    </div>
+                </div>
+                <button id="btn-close-sidebar" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Menu Navigasi (10 Item) -->
+            <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+                <!-- Dirender secara dinamis oleh JS -->
+            </nav>
+
+            <!-- Info Singkat Penyimpanan di Footer Sidebar -->
+            <div class="p-3 m-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 mb-1">
+                    <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-brand-600"></i>
+                    <span>Penyimpanan Lokal</span>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-snug">
+                    Terikat akun <strong id="sidebar-username-badge" class="text-slate-700">-</strong>
+                </p>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- HEADER ATAS (TOP BAR) -->
+            <header class="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button id="btn-open-sidebar" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div class="hidden sm:block truncate">
+                        <h2 id="header-page-title" class="text-base sm:text-lg font-bold text-slate-900 truncate">Dashboard</h2>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Search, Notifications, User Profile, Logout -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- Tombol Pencarian -->
+                    <button id="btn-open-search" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 transition flex items-center gap-2 text-xs font-medium" title="Cari berkas lintas menu">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Cari berkas...</span>
+                    </button>
+
+                    <!-- Notifikasi Dropdown -->
+                    <div class="relative">
+                        <button id="btn-notifications" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition relative" title="Notifikasi">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                        </button>
+                        <div id="dropdown-notifications" class="hidden action-menu absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200/80 p-4 z-50">
+                            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                <span class="text-sm font-bold text-slate-800">Notifikasi</span>
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">0 Baru</span>
+                            </div>
+                            <div class="py-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
+                                    <i data-lucide="bell-off" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs text-slate-500 font-medium">Belum ada notifikasi baru.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="h-6 w-px bg-slate-200 mx-0.5"></div>
+
+                    <!-- Nama Pengguna & Avatar -->
+                    <button id="btn-header-profile" class="flex items-center gap-2.5 p-1 pr-2 rounded-xl hover:bg-slate-100 transition">
+                        <div id="header-avatar" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center overflow-hidden border border-brand-200 shrink-0">
+                            GR
+                        </div>
+                        <div class="hidden sm:block text-left max-w-[140px]">
+                            <p id="header-user-name" class="text-xs font-bold text-slate-800 truncate leading-tight">Nama Guru</p>
+                            <p class="text-[10px] text-slate-500 font-medium">Guru</p>
+                        </div>
+                    </button>
+
+                    <!-- Tombol Logout -->
+                    <button id="btn-logout" class="p-2 rounded-xl text-rose-600 hover:bg-rose-50 transition flex items-center gap-1.5 text-xs font-semibold" title="Keluar">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- AREA KONTEN DINAMIS -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+                
+                <!-- ====== VIEW: DASHBOARD ====== -->
+                <div id="content-dashboard" class="fade-in space-y-6">
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-blue-600 rounded-3xl p-6 sm:p-7 text-white shadow-lg shadow-brand-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Halo, <span id="dash-greeting-name">Guru</span>!</h1>
+                            <p class="text-brand-100 text-sm mt-1">“Learning Made Simple, Learning Made Better” — Kelola materi dan pantau perkembangan belajar siswa.</p>
+                        </div>
+                        <button id="btn-edit-stats" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold transition flex items-center gap-2 shrink-0">
+                            <i data-lucide="edit-3" class="w-4 h-4"></i>
+                            <span>Perbarui Statistik</span>
+                        </button>
+                    </div>
+
+                    <!-- 4 Kartu Informasi (Default 0, tanpa dummy data) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                        <!-- Card 1: Jumlah Siswa -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Jumlah Siswa</p>
+                                <h3 id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-2">0</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Total siswa terdaftar</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Sudah Mengerjakan -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mengerjakan Tugas</p>
+                                <h3 id="stat-done" class="text-3xl font-extrabold text-emerald-600 mt-2">0</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Siswa selesai tugas</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Belum Mengerjakan -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Belum Mengerjakan</p>
+                                <h3 id="stat-pending" class="text-3xl font-extrabold text-rose-600 mt-2">0</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Siswa belum mulai</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Sedang Mengerjakan -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sedang Mengerjakan</p>
+                                <h3 id="stat-progress" class="text-3xl font-extrabold text-amber-600 mt-2">0</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Dalam proses pengerjaan</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i data-lucide="loader" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grafik Perkembangan Hasil Belajar (Line Chart) -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-card">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900">Perkembangan Hasil Belajar Siswa</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Grafik rata-rata nilai siswa berdasarkan evaluasi yang ditambahkan.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="btn-clear-chart" class="hidden px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition">
+                                    Kosongkan
+                                </button>
+                                <button id="btn-add-chart-data" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Tambah Data Grafik</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full h-72 sm:h-80">
+                            <canvas id="learningChart"></canvas>
+                            <!-- Empty State Overlay untuk Grafik -->
+                            <div id="chart-empty-state" class="absolute inset-0 flex flex-col items-center justify-center bg-white/80 rounded-2xl pointer-events-none">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                                    <i data-lucide="line-chart" class="w-6 h-6"></i>
+                                </div>
+                                <p class="text-sm font-semibold text-slate-700">Belum ada data grafik</p>
+                                <p class="text-xs text-slate-400 mt-1">Klik “Tambah Data Grafik” untuk mulai mencatat perkembangan nilai.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== VIEW: MODUL BERKAS (2-9) ====== -->
+                <div id="content-module" class="hidden fade-in space-y-6">
+                    <!-- Header Modul -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div id="module-header-icon" class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="book-open" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h1 id="module-title" class="text-xl sm:text-2xl font-bold text-slate-900">Materi</h1>
+                                <p id="module-desc" class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelola dan bagikan dokumen pembelajaran Anda.</p>
+                                <div id="module-badges" class="flex flex-wrap gap-1.5 mt-2.5">
+                                    <!-- Badges format file -->
+                                </div>
+                            </div>
+                        </div>
+                        <button id="btn-open-upload" class="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 text-white text-sm font-semibold shadow-md shadow-brand-500/20 transition flex items-center justify-center gap-2 shrink-0">
+                            <i data-lucide="upload-cloud" class="w-4.5 h-4.5"></i>
+                            <span>Unggah</span>
+                        </button>
+                    </div>
+
+                    <!-- Daftar Berkas / Empty State -->
+                    <div id="module-files-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div id="module-empty-state" class="bg-white rounded-3xl border border-dashed border-slate-300 p-10 sm:p-14 text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="folder-open" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800">Belum ada berkas yang diunggah</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">Klik tombol <strong>Unggah</strong> di kanan atas untuk menambahkan dokumen, media, atau tautan pembelajaran.</p>
+                    </div>
+                </div>
+
+                <!-- ====== VIEW: PENGATURAN (10) ====== -->
+                <div id="content-settings" class="hidden fade-in max-w-2xl mx-auto space-y-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
+                        <div class="pb-5 border-b border-slate-100 mb-6">
+                            <h1 class="text-xl font-bold text-slate-900">Pengaturan Profil & Akun</h1>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Perbarui informasi guru. Mengganti username akan memindahkan seluruh berkas Anda secara otomatis.</p>
+                        </div>
+
+                        <form id="form-settings" class="space-y-5">
+                            <!-- Foto Profil -->
+                            <div class="flex flex-col sm:flex-row items-center gap-5">
+                                <div id="settings-avatar-preview" class="w-24 h-24 rounded-full bg-brand-100 text-brand-700 font-bold text-2xl flex items-center justify-center overflow-hidden border-4 border-white shadow-md shrink-0">
+                                    GR
+                                </div>
+                                <div class="text-center sm:text-left">
+                                    <label for="settings-photo-input" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition">
+                                        <i data-lucide="image-plus" class="w-4 h-4"></i>
+                                        <span>Ganti Foto Profil</span>
+                                    </label>
+                                    <input type="file" id="settings-photo-input" accept="image/*" class="hidden">
+                                    <p class="text-[11px] text-slate-400 mt-1.5">Format JPG, PNG, atau WebP. Disarankan rasio 1:1.</p>
+                                </div>
+                            </div>
+
+                            <!-- Nama Lengkap -->
+                            <div>
+                                <label for="settings-fullname" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap Guru</label>
+                                <input type="text" id="settings-fullname" required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition">
+                            </div>
+
+                            <!-- Username & Password -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="settings-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Ganti Username</label>
+                                    <input type="text" id="settings-username" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition">
+                                </div>
+                                <div>
+                                    <label for="settings-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Ganti Password</label>
+                                    <div class="relative">
+                                        <input type="password" id="settings-password" required
+                                            class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition">
+                                        <button type="button" id="toggle-settings-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                            <i data-lucide="eye" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 flex justify-end">
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-brand-500/20 transition flex items-center gap-2">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    <span>Simpan Perubahan</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal 1: Unggah Berkas / Link -->
+    <div id="modal-upload" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Unggah ke <span id="upload-modal-module-name">Modul</span></h3>
+                <button type="button" data-close-modal="modal-upload" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tabs: File vs Link -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 mb-5">
+                <button type="button" id="tab-upload-file" class="py-2 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition">Unggah File</button>
+                <button type="button" id="tab-upload-link" class="py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Tambah Link URL</button>
+            </div>
+
+            <form id="form-upload" class="space-y-4">
+                <div>
+                    <label for="upload-title" class="block text-xs font-semibold text-slate-600 mb-1.5">Judul / Nama Tampilan</label>
+                    <input type="text" id="upload-title" placeholder="Contoh: Modul Bab 1 - Persamaan Linear"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white">
+                </div>
+
+                <!-- File Input Area -->
+                <div id="upload-file-section">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Pilih Berkas dari Perangkat</label>
+                    <label for="upload-file-input" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-brand-400 hover:bg-brand-50/40 rounded-2xl p-6 cursor-pointer transition text-center">
+                        <i data-lucide="file-up" class="w-8 h-8 text-brand-500 mb-2"></i>
+                        <span id="upload-file-label" class="text-xs font-semibold text-slate-700">Klik untuk memilih file</span>
+                        <span id="upload-file-hint" class="text-[11px] text-slate-400 mt-1">PDF, Word, PPT, Gambar, MP4, MP3</span>
+                    </label>
+                    <input type="file" id="upload-file-input" class="hidden">
+                </div>
+
+                <!-- Link URL Input Area -->
+                <div id="upload-link-section" class="hidden">
+                    <label for="upload-url-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Alamat Link URL</label>
+                    <input type="url" id="upload-url-input" placeholder="https://www.youtube.com/watch?v=..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" data-close-modal="modal-upload" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50">Batal</button>
+                    <button type="submit" id="btn-submit-upload" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Simpan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Pratinjau Berkas Interaktif -->
+    <div id="modal-preview" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <h3 id="preview-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Judul Berkas</h3>
+                    <p id="preview-meta" class="text-[11px] text-slate-500">Metadata</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="preview-btn-download" class="px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Unduh / Buka</span>
+                    </button>
+                    <button type="button" data-close-modal="modal-preview" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="preview-body" class="flex-1 overflow-auto bg-slate-100 p-4 flex items-center justify-center min-h-[320px]">
+                <!-- Dynamic preview content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Edit / Rename Berkas -->
+    <div id="modal-rename" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <h3 class="text-base font-bold text-slate-900 mb-3">Edit Nama Berkas</h3>
+            <form id="form-rename" class="space-y-4">
+                <input type="text" id="rename-input" required
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white">
+                <div class="flex justify-end gap-2">
+                    <button type="button" data-close-modal="modal-rename" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Konfirmasi Hapus -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Hapus Berkas Ini?</h3>
+            <p id="confirm-text" class="text-xs text-slate-500 mt-1.5 leading-relaxed">Berkas akan dihapus permanen dari penyimpanan browser.</p>
+            <div class="flex justify-center gap-2.5 mt-5">
+                <button type="button" data-close-modal="modal-confirm" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50">Batal</button>
+                <button type="button" id="btn-confirm-yes" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Forgot Password -->
+    <div id="modal-forgot" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-bold text-slate-900">Pemulihan Akun</h3>
+                <button type="button" data-close-modal="modal-forgot" class="p-1 text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                Untuk mereset kata sandi akun lokal Anda, masukkan <strong>Username</strong> yang terdaftar atau reset ulang seluruh akun lokal.
+            </p>
+            <form id="form-forgot-reset" class="space-y-3">
+                <input type="text" id="forgot-username" placeholder="Username terdaftar"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30">
+                <input type="password" id="forgot-new-password" placeholder="Password baru"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">Reset Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 6: Edit Statistik Dashboard -->
+    <div id="modal-stats" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-slate-900">Perbarui Statistik Siswa</h3>
+                <button type="button" data-close-modal="modal-stats" class="p-1 text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="form-stats" class="space-y-3">
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Jumlah Siswa</label>
+                    <input type="number" min="0" id="input-stat-total" class="w-full mt-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Sudah Mengerjakan Tugas</label>
+                    <input type="number" min="0" id="input-stat-done" class="w-full mt-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Belum Mengerjakan Tugas</label>
+                    <input type="number" min="0" id="input-stat-pending" class="w-full mt-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Sedang Mengerjakan Tugas</label>
+                    <input type="number" min="0" id="input-stat-progress" class="w-full mt-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" data-close-modal="modal-stats" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 7: Tambah Data Grafik -->
+    <div id="modal-chart" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-slate-900">Tambah Data Grafik</h3>
+                <button type="button" data-close-modal="modal-chart" class="p-1 text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="form-chart" class="space-y-3">
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Label (Contoh: Pertemuan 1 / UH 1)</label>
+                    <input type="text" id="input-chart-label" required placeholder="Evaluasi 1" class="w-full mt-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Rata-rata Nilai (0 - 100)</label>
+                    <input type="number" min="0" max="100" step="0.1" id="input-chart-value" required placeholder="85" class="w-full mt-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" data-close-modal="modal-chart" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">Tambah</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 8: Pencarian Lintas Menu -->
+    <div id="modal-search" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center p-4 pt-16 sm:pt-24">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden fade-in">
+            <div class="p-4 border-b border-slate-100 flex items-center gap-3">
+                <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
+                <input type="text" id="global-search-input" placeholder="Cari nama materi, video, LKPD, quiz..." class="flex-1 text-sm focus:outline-none">
+                <button type="button" data-close-modal="modal-search" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="global-search-results" class="max-h-80 overflow-y-auto p-3 space-y-1.5">
+                <p class="text-xs text-slate-400 text-center py-6">Ketik kata kunci untuk mencari berkas di semua modul.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        /* -------------------- KONFIGURASI MODUL -------------------- */
+        const MODULES_CONFIG = [
+            { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', type: 'dashboard' },
+            { id: 'materi', label: 'Materi', title: 'Materi', icon: 'book-open', type: 'module', desc: 'Dokumen pembelajaran utama untuk siswa.', formats: ['Word', 'PDF', 'Gambar', 'PPT', 'LINK'] },
+            { id: 'video', label: 'Video', title: 'Video', icon: 'video', type: 'module', desc: 'Video dan audio pendukung pembelajaran.', formats: ['Link Video', 'MP4', 'MP3', 'Video'] },
+            { id: 'games', label: 'Games', title: 'Games', icon: 'gamepad-2', type: 'module', desc: 'Media edukasi dan permainan interaktif.', formats: ['Word', 'PDF', 'Gambar', 'PPT', 'LINK games'] },
+            { id: 'lkpd', label: 'LKPD', title: 'LKPD', icon: 'clipboard-list', type: 'module', desc: 'Lembar Kerja Peserta Didik.', formats: ['Word', 'PDF', 'Gambar', 'PPT', 'LINK'] },
+            { id: 'quiz', label: 'Quiz Bank', title: 'Quiz Bank', icon: 'help-circle', type: 'module', desc: 'Kumpulan soal latihan dan kuis interaktif.', formats: ['Word', 'PDF', 'Gambar', 'PPT', 'LINK'] },
+            { id: 'chatbot', label: 'Chatbot', title: 'Chatbot', icon: 'bot', type: 'module', desc: 'Dokumen panduan dan referensi chatbot belajar.', formats: ['Word', 'PDF', 'Gambar', 'PPT', 'LINK'] },
+            { id: 'assesment', label: 'Assesment', title: 'Assesment', icon: 'file-check-2', type: 'module', desc: 'Instrumen penilaian dan evaluasi siswa.', formats: ['Word', 'PDF', 'Gambar', 'PPT', 'LINK'] },
+            { id: 'rekap', label: 'Hasil Rekap', title: 'Hasil Rekap Siswa', icon: 'bar-chart-3', type: 'module', desc: 'Rekapitulasi nilai dan capaian belajar siswa.', formats: ['Word', 'PDF', 'Gambar', 'PPT', 'LINK'] },
+            { id: 'pengaturan', label: 'Pengaturan', icon: 'settings', type: 'settings' },
+        ];
+
+        /* -------------------- STORAGE KEYS -------------------- */
+        const ACCOUNT_KEY = 'learnbox_account_v1';
+        const REMEMBER_KEY = 'learnbox_remember_v1';
+        const SESSION_KEY = 'learnbox_session_user_v1';
+
+        const userMetaKey = (username) => `learnbox_data_${username}`;
+
+        /* -------------------- STATE GLOBAL -------------------- */
+        let currentUser = null; // object account
+        let activeModuleId = 'dashboard';
+        let learningChartInstance = null;
+        let pendingDeleteTarget = null;
+        let pendingRenameTarget = null;
+        let setupPhotoBase64 = null;
+        let settingsPhotoBase64 = null;
+        let uploadMode = 'file'; // 'file' | 'link'
+
+        /* -------------------- INDEXED DB HELPER (Blob Storage) -------------------- */
+        const DB_NAME = 'LearnboxFilesDB';
+        const DB_STORE = 'files';
+        let dbInstance = null;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                if (dbInstance) return resolve(dbInstance);
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(DB_STORE)) {
+                        const store = db.createObjectStore(DB_STORE, { keyPath: 'id' });
+                        store.createIndex('username', 'username', { unique: false });
+                    }
+                };
+                req.onsuccess = (e) => {
+                    dbInstance = e.target.result;
+                    resolve(dbInstance);
+                };
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveBlobToDB(id, username, blob, mimeType, fileName) {
+            const db = await initDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).put({ id, username, blob, mimeType, fileName });
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getBlobFromDB(id) {
+            const db = await initDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readonly');
+                const req = tx.objectStore(DB_STORE).get(id);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function deleteBlobFromDB(id) {
+            const db = await initDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function migrateBlobsUsername(oldUsername, newUsername) {
+            const db = await initDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                const store = tx.objectStore(DB_STORE);
+                const index = store.index('username');
+                const req = index.openCursor(IDBKeyRange.only(oldUsername));
+                req.onsuccess = (e) => {
+                    const cursor = e.target.result;
+                    if (cursor) {
+                        const data = cursor.value;
+                        data.username = newUsername;
+                        cursor.update(data);
+                        cursor.continue();
+                    }
+                };
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        /* -------------------- LOCAL STORAGE HELPERS -------------------- */
+        function getSavedAccount() {
+            try {
+                const raw = localStorage.getItem(ACCOUNT_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function saveAccount(acc) {
+            localStorage.setItem(ACCOUNT_KEY, JSON.stringify(acc));
+        }
+
+        function getUserData(username) {
+            try {
+                const raw = localStorage.getItem(userMetaKey(username));
+                if (raw) return JSON.parse(raw);
+            } catch {}
+            return {
+                stats: { total: 0, done: 0, pending: 0, progress: 0 },
+                chart: [], // { label, value }
+                files: {}  // { moduleId: [ { id, title, type, fileName, mimeType, size, url, createdAt } ] }
+            };
+        }
+
+        function saveUserData(username, data) {
+            localStorage.setItem(userMetaKey(username), JSON.stringify(data));
+        }
+
+        /* -------------------- UI UTILITIES -------------------- */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 text-white',
+            };
+            const icons = {
+                success: 'check-circle-2',
+                error: 'alert-circle',
+                info: 'info',
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold fade-in ${colors[type] || colors.info}`;
+            el.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${escapeHTML(message)}</span>`;
+            container.appendChild(el);
+            lucide.createIcons({ nodes: [el] });
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 260);
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function getInitials(name) {
+            if (!name) return 'GR';
+            return name.trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function togglePasswordInput(inputId, btnId) {
+            const btn = document.getElementById(btnId);
+            const input = document.getElementById(inputId);
+            btn.addEventListener('click', () => {
+                const isPass = input.type === 'password';
+                input.type = isPass ? 'text' : 'password';
+                btn.innerHTML = `<i data-lucide="${isPass ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+                lucide.createIcons({ nodes: [btn] });
+            });
+        }
+
+        function renderAvatarElement(el, photo, name) {
+            if (photo) {
+                el.innerHTML = `<img src="${photo}" alt="Avatar" class="w-full h-full object-cover">`;
+            } else {
+                el.innerHTML = `<span>${escapeHTML(getInitials(name))}</span>`;
+            }
+        }
+
+        function readImageAsDataURL(file, callback) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => callback(e.target.result);
+            reader.readAsDataURL(file);
+        }
+
+        /* -------------------- VIEW SWITCHING -------------------- */
+        function showSection(sectionId) {
+            ['view-login', 'view-setup', 'view-app'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        /* -------------------- INITIALIZATION -------------------- */
+        function initApp() {
+            initDB().catch(() => console.warn('IndexedDB tidak tersedia'));
+            lucide.createIcons();
+
+            // Setup password toggles
+            togglePasswordInput('login-password', 'toggle-login-password');
+            togglePasswordInput('setup-password', 'toggle-setup-password');
+            togglePasswordInput('settings-password', 'toggle-settings-password');
+
+            // Close modals via data attribute
+            document.querySelectorAll('[data-close-modal]').forEach(btn => {
+                btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+            });
+
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#btn-notifications') && !e.target.closest('#dropdown-notifications')) {
+                    document.getElementById('dropdown-notifications').classList.add('hidden');
+                }
+                if (!e.target.closest('.file-menu-wrapper')) {
+                    document.querySelectorAll('.file-action-dropdown').forEach(d => d.classList.add('hidden'));
+                }
+            });
+
+            // Check saved account & session
+            const acc = getSavedAccount();
+            const activeSession = sessionStorage.getItem(SESSION_KEY);
+            const remember = localStorage.getItem(REMEMBER_KEY) === 'true';
+
+            if (!acc) {
+                document.getElementById('first-visit-banner').classList.remove('hidden');
+                showSection('view-login');
+            } else if (activeSession === acc.username) {
+                currentUser = acc;
+                enterMainApp();
+            } else {
+                showSection('view-login');
+                if (remember) {
+                    document.getElementById('login-username').value = acc.username;
+                    document.getElementById('login-password').value = acc.password;
+                    document.getElementById('login-remember').checked = true;
+                }
+            }
+
+            bindEvents();
+        }
+
+        /* -------------------- EVENT BINDINGS -------------------- */
+        function bindEvents() {
+            // Login Form
+            document.getElementById('form-login').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const acc = getSavedAccount();
+                const u = document.getElementById('login-username').value.trim();
+                const p = document.getElementById('login-password').value;
+                const rem = document.getElementById('login-remember').checked;
+
+                if (!acc) {
+                    // Kunjungan pertama -> Pengaturan Awal
+                    if (u) document.getElementById('setup-username').value = u;
+                    if (p) document.getElementById('setup-password').value = p;
+                    showSection('view-setup');
+                    return;
+                }
+
+                if (u === acc.username && p === acc.password) {
+                    localStorage.setItem(REMEMBER_KEY, rem ? 'true' : 'false');
+                    sessionStorage.setItem(SESSION_KEY, acc.username);
+                    currentUser = acc;
+                    enterMainApp();
+                    showToast(`Selamat datang kembali, ${acc.fullName}!`);
+                } else {
+                    showToast('Username atau password tidak sesuai.', 'error');
+                }
+            });
+
+            // Forgot Password
+            document.getElementById('btn-forgot-password').addEventListener('click', () => {
+                openModal('modal-forgot');
+            });
+
+            document.getElementById('form-forgot-reset').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const acc = getSavedAccount();
+                if (!acc) {
+                    showToast('Belum ada akun yang terdaftar.', 'info');
+                    closeModal('modal-forgot');
+                    return;
+                }
+                const u = document.getElementById('forgot-username').value.trim();
+                const np = document.getElementById('forgot-new-password').value;
+                if (u !== acc.username) {
+                    showToast('Username tidak cocok dengan akun tersimpan.', 'error');
+                    return;
+                }
+                if (!np) {
+                    showToast('Password baru wajib diisi.', 'error');
+                    return;
+                }
+                acc.password = np;
+                saveAccount(acc);
+                document.getElementById('login-password').value = np;
+                closeModal('modal-forgot');
+                showToast('Password berhasil diperbarui!');
+            });
+
+            // Setup Profile Photo
+            document.getElementById('setup-photo-input').addEventListener('change', (e) => {
+                readImageAsDataURL(e.target.files[0], (dataUrl) => {
+                    setupPhotoBase64 = dataUrl;
+                    renderAvatarElement(document.getElementById('setup-avatar-preview'), dataUrl, document.getElementById('setup-fullname').value);
+                });
+            });
+
+            // Setup Form Submit
+            document.getElementById('form-setup').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fullName = document.getElementById('setup-fullname').value.trim();
+                const username = document.getElementById('setup-username').value.trim();
+                const password = document.getElementById('setup-password').value;
+
+                if (!fullName || !username || !password) {
+                    showToast('Harap lengkapi semua kolom wajib.', 'error');
+                    return;
+                }
+
+                const newAcc = { fullName, username, password, photo: setupPhotoBase64 };
+                saveAccount(newAcc);
+                localStorage.setItem(REMEMBER_KEY, 'true');
+                sessionStorage.setItem(SESSION_KEY, username);
+                currentUser = newAcc;
+                enterMainApp();
+                showToast('Profil berhasil disimpan! Selamat datang di LEARNBOX.');
+            });
+
+            // Sidebar mobile toggle
+            document.getElementById('btn-open-sidebar').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.remove('-translate-x-full');
+                document.getElementById('sidebar-overlay').classList.remove('hidden');
+            });
+            const closeSidebar = () => {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebar-overlay').classList.add('hidden');
+            };
+            document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
+            document.getElementById('sidebar-overlay').addEventListener('click', closeSidebar);
+
+            // Notifications
+            document.getElementById('btn-notifications').addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.getElementById('dropdown-notifications').classList.toggle('hidden');
+            });
+
+            // Header Profile shortcut -> Pengaturan
+            document.getElementById('btn-header-profile').addEventListener('click', () => navigateTo('pengaturan'));
+
+            // Logout
+            document.getElementById('btn-logout').addEventListener('click', () => {
+                sessionStorage.removeItem(SESSION_KEY);
+                currentUser = null;
+                showSection('view-login');
+                const acc = getSavedAccount();
+                if (acc && localStorage.getItem(REMEMBER_KEY) === 'true') {
+                    document.getElementById('login-username').value = acc.username;
+                    document.getElementById('login-password').value = acc.password;
+                    document.getElementById('login-remember').checked = true;
+                } else {
+                    document.getElementById('login-username').value = '';
+                    document.getElementById('login-password').value = '';
+                    document.getElementById('login-remember').checked = false;
+                }
+                showToast('Anda telah keluar.', 'info');
+            });
+
+            // Search
+            document.getElementById('btn-open-search').addEventListener('click', () => {
+                openModal('modal-search');
+                setTimeout(() => document.getElementById('global-search-input').focus(), 100);
+            });
+            document.getElementById('global-search-input').addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+            // Dashboard Stats Edit
+            document.getElementById('btn-edit-stats').addEventListener('click', () => {
+                const data = getUserData(currentUser.username);
+                document.getElementById('input-stat-total').value = data.stats.total || 0;
+                document.getElementById('input-stat-done').value = data.stats.done || 0;
+                document.getElementById('input-stat-pending').value = data.stats.pending || 0;
+                document.getElementById('input-stat-progress').value = data.stats.progress || 0;
+                openModal('modal-stats');
+            });
+
+            document.getElementById('form-stats').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const data = getUserData(currentUser.username);
+                data.stats = {
+                    total: parseInt(document.getElementById('input-stat-total').value) || 0,
+                    done: parseInt(document.getElementById('input-stat-done').value) || 0,
+                    pending: parseInt(document.getElementById('input-stat-pending').value) || 0,
+                    progress: parseInt(document.getElementById('input-stat-progress').value) || 0,
+                };
+                saveUserData(currentUser.username, data);
+                renderDashboard();
+                closeModal('modal-stats');
+                showToast('Statistik siswa berhasil diperbarui.');
+            });
+
+            // Dashboard Chart Add/Clear
+            document.getElementById('btn-add-chart-data').addEventListener('click', () => {
+                document.getElementById('input-chart-label').value = '';
+                document.getElementById('input-chart-value').value = '';
+                openModal('modal-chart');
+            });
+
+            document.getElementById('form-chart').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const label = document.getElementById('input-chart-label').value.trim();
+                const value = parseFloat(document.getElementById('input-chart-value').value);
+                if (!label || isNaN(value)) return;
+                const data = getUserData(currentUser.username);
+                data.chart.push({ label, value });
+                saveUserData(currentUser.username, data);
+                renderDashboard();
+                closeModal('modal-chart');
+                showToast('Data grafik berhasil ditambahkan.');
+            });
+
+            document.getElementById('btn-clear-chart').addEventListener('click', () => {
+                const data = getUserData(currentUser.username);
+                data.chart = [];
+                saveUserData(currentUser.username, data);
+                renderDashboard();
+                showToast('Data grafik dikosongkan.', 'info');
+            });
+
+            // Upload Modal Triggers & Tabs
+            document.getElementById('btn-open-upload').addEventListener('click', () => {
+                const cfg = MODULES_CONFIG.find(m => m.id === activeModuleId);
+                document.getElementById('upload-modal-module-name').textContent = cfg ? cfg.title : 'Modul';
+                document.getElementById('upload-title').value = '';
+                document.getElementById('upload-file-input').value = '';
+                document.getElementById('upload-file-label').textContent = 'Klik untuk memilih file';
+                document.getElementById('upload-url-input').value = '';
+                setUploadMode('file');
+                openModal('modal-upload');
+            });
+
+            document.getElementById('tab-upload-file').addEventListener('click', () => setUploadMode('file'));
+            document.getElementById('tab-upload-link').addEventListener('click', () => setUploadMode('link'));
+
+            document.getElementById('upload-file-input').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    document.getElementById('upload-file-label').textContent = file.name;
+                    if (!document.getElementById('upload-title').value.trim()) {
+                        document.getElementById('upload-title').value = file.name.replace(/\.[^/.]+$/, '');
+                    }
+                }
+            });
+
+            document.getElementById('form-upload').addEventListener('submit', handleUploadSubmit);
+
+            // Rename Submit
+            document.getElementById('form-rename').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!pendingRenameTarget) return;
+                const newTitle = document.getElementById('rename-input').value.trim();
+                if (!newTitle) return;
+                const data = getUserData(currentUser.username);
+                const list = data.files[pendingRenameTarget.moduleId] || [];
+                const item = list.find(f => f.id === pendingRenameTarget.fileId);
+                if (item) {
+                    item.title = newTitle;
+                    saveUserData(currentUser.username, data);
+                    renderModuleFiles(pendingRenameTarget.moduleId);
+                    showToast('Nama berkas berhasil diubah.');
+                }
+                closeModal('modal-rename');
+                pendingRenameTarget = null;
+            });
+
+            // Confirm Delete
+            document.getElementById('btn-confirm-yes').addEventListener('click', async () => {
+                if (!pendingDeleteTarget) return;
+                const { moduleId, fileId, type } = pendingDeleteTarget;
+                const data = getUserData(currentUser.username);
+                if (data.files[moduleId]) {
+                    data.files[moduleId] = data.files[moduleId].filter(f => f.id !== fileId);
+                    saveUserData(currentUser.username, data);
+                }
+                if (type === 'file') {
+                    await deleteBlobFromDB(fileId).catch(() => {});
+                }
+                renderModuleFiles(moduleId);
+                closeModal('modal-confirm');
+                pendingDeleteTarget = null;
+                showToast('Berkas berhasil dihapus.', 'info');
+            });
+
+            // Settings Photo & Submit
+            document.getElementById('settings-photo-input').addEventListener('change', (e) => {
+                readImageAsDataURL(e.target.files[0], (dataUrl) => {
+                    settingsPhotoBase64 = dataUrl;
+                    renderAvatarElement(document.getElementById('settings-avatar-preview'), dataUrl, document.getElementById('settings-fullname').value);
+                });
+            });
+
+            document.getElementById('form-settings').addEventListener('submit', handleSettingsSave);
+        }
+
+        function setUploadMode(mode) {
+            uploadMode = mode;
+            const tabFile = document.getElementById('tab-upload-file');
+            const tabLink = document.getElementById('tab-upload-link');
+            const secFile = document.getElementById('upload-file-section');
+            const secLink = document.getElementById('upload-link-section');
+
+            if (mode === 'file') {
+                tabFile.className = 'py-2 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition';
+                tabLink.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                secFile.classList.remove('hidden');
+                secLink.classList.add('hidden');
+            } else {
+                tabLink.className = 'py-2 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition';
+                tabFile.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                secLink.classList.remove('hidden');
+                secFile.classList.add('hidden');
+            }
+        }
+
+        /* -------------------- MAIN APP ENTER & SIDEBAR -------------------- */
+        function enterMainApp() {
+            showSection('view-app');
+            updateUserHeaderUI();
+            renderSidebarNav();
+            navigateTo('dashboard');
+        }
+
+        function updateUserHeaderUI() {
+            document.getElementById('header-user-name').textContent = currentUser.fullName;
+            document.getElementById('dash-greeting-name').textContent = currentUser.fullName;
+            document.getElementById('sidebar-username-badge').textContent = currentUser.username;
+            renderAvatarElement(document.getElementById('header-avatar'), currentUser.photo, currentUser.fullName);
+        }
+
+        function renderSidebarNav() {
+            const nav = document.getElementById('sidebar-nav');
+            nav.innerHTML = MODULES_CONFIG.map(item => {
+                const isActive = item.id === activeModuleId;
+                return `
+                    <button data-nav-id="${item.id}" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
+                        isActive
+                            ? 'bg-brand-600 text-white shadow-sm shadow-brand-500/20'
+                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    }">
+                        <i data-lucide="${item.icon}" class="w-4.5 h-4.5 shrink-0"></i>
+                        <span class="truncate">${item.label}</span>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons({ nodes: [nav] });
+
+            nav.querySelectorAll('[data-nav-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    navigateTo(btn.getAttribute('data-nav-id'));
+                    // Auto close sidebar on mobile
+                    document.getElementById('sidebar').classList.add('-translate-x-full');
+                    document.getElementById('sidebar-overlay').classList.add('hidden');
+                });
+            });
+        }
+
+        function navigateTo(moduleId) {
+            activeModuleId = moduleId;
+            renderSidebarNav();
+
+            const cfg = MODULES_CONFIG.find(m => m.id === moduleId);
+            document.getElementById('header-page-title').textContent = cfg ? (cfg.title || cfg.label) : 'LEARNBOX';
+
+            document.getElementById('content-dashboard').classList.add('hidden');
+            document.getElementById('content-module').classList.add('hidden');
+            document.getElementById('content-settings').classList.add('hidden');
+
+            if (moduleId === 'dashboard') {
+                document.getElementById('content-dashboard').classList.remove('hidden');
+                renderDashboard();
+            } else if (moduleId === 'pengaturan') {
+                document.getElementById('content-settings').classList.remove('hidden');
+                populateSettingsForm();
+            } else {
+                document.getElementById('content-module').classList.remove('hidden');
+                document.getElementById('module-title').textContent = cfg.title;
+                document.getElementById('module-desc').textContent = cfg.desc;
+                document.getElementById('module-header-icon').innerHTML = `<i data-lucide="${cfg.icon}" class="w-6 h-6"></i>`;
+                document.getElementById('module-badges').innerHTML = cfg.formats.map(f =>
+                    `<span class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-100 text-[11px] font-semibold">${f}</span>`
+                ).join('');
+                lucide.createIcons({ nodes: [document.getElementById('module-header-icon')] });
+                renderModuleFiles(moduleId);
+            }
+        }
+
+        /* -------------------- DASHBOARD & CHART.JS -------------------- */
+        function renderDashboard() {
+            const data = getUserData(currentUser.username);
+            document.getElementById('stat-total').textContent = data.stats.total || 0;
+            document.getElementById('stat-done').textContent = data.stats.done || 0;
+            document.getElementById('stat-pending').textContent = data.stats.pending || 0;
+            document.getElementById('stat-progress').textContent = data.stats.progress || 0;
+
+            const emptyOverlay = document.getElementById('chart-empty-state');
+            const clearBtn = document.getElementById('btn-clear-chart');
+            const labels = data.chart.map(p => p.label);
+            const values = data.chart.map(p => p.value);
+
+            if (data.chart.length === 0) {
+                emptyOverlay.classList.remove('hidden');
+                clearBtn.classList.add('hidden');
+            } else {
+                emptyOverlay.classList.add('hidden');
+                clearBtn.classList.remove('hidden');
+            }
+
+            const ctx = document.getElementById('learningChart').getContext('2d');
+            if (learningChartInstance) {
+                learningChartInstance.destroy();
+            }
+
+            learningChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Rata-rata Nilai Siswa',
+                        data: values,
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.35,
+                        pointBackgroundColor: '#4f46e5',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1e293b',
+                            padding: 10,
+                            cornerRadius: 10,
+                            titleFont: { family: 'Inter', size: 12 },
+                            bodyFont: { family: 'Inter', size: 12 }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: '#f1f5f9' },
+                            ticks: { font: { family: 'Inter', size: 11 }, color: '#64748b' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter', size: 11 }, color: '#64748b' }
+                        }
+                    }
+                }
+            });
+        }
+
+        /* -------------------- MODULE FILE MANAGEMENT -------------------- */
+        async function handleUploadSubmit(e) {
+            e.preventDefault();
+            const titleInput = document.getElementById('upload-title').value.trim();
+            const data = getUserData(currentUser.username);
+            if (!data.files[activeModuleId]) data.files[activeModuleId] = [];
+
+            const fileId = `lb_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+            if (uploadMode === 'file') {
+                const fileInput = document.getElementById('upload-file-input');
+                const file = fileInput.files[0];
+                if (!file) {
+                    showToast('Silakan pilih file terlebih dahulu.', 'error');
+                    return;
+                }
+                const finalTitle = titleInput || file.name;
+                try {
+                    await saveBlobToDB(fileId, currentUser.username, file, file.type, file.name);
+                } catch (err) {
+                    showToast('Gagal menyimpan file ke penyimpanan browser.', 'error');
+                    return;
+                }
+                data.files[activeModuleId].unshift({
+                    id: fileId,
+                    title: finalTitle,
+                    type: 'file',
+                    fileName: file.name,
+                    mimeType: file.type || 'application/octet-stream',
+                    size: file.size,
+                    url: null,
+                    createdAt: new Date().toISOString()
+                });
+            } else {
+                const url = document.getElementById('upload-url-input').value.trim();
+                if (!url) {
+                    showToast('Masukkan alamat URL yang valid.', 'error');
+                    return;
+                }
+                const finalTitle = titleInput || url;
+                data.files[activeModuleId].unshift({
+                    id: fileId,
+                    title: finalTitle,
+                    type: 'link',
+                    fileName: 'Tautan URL',
+                    mimeType: 'text/url',
+                    size: 0,
+                    url,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            saveUserData(currentUser.username, data);
+            closeModal('modal-upload');
+            renderModuleFiles(activeModuleId);
+            showToast('Berhasil diunggah!');
+        }
+
+        function getFileIconInfo(item) {
+            if (item.type === 'link') return { icon: 'link', bg: 'bg-sky-50 text-sky-600', label: 'LINK' };
+            const m = (item.mimeType || '').toLowerCase();
+            const n = (item.fileName || '').toLowerCase();
+            if (m.includes('pdf') || n.endsWith('.pdf')) return { icon: 'file-text', bg: 'bg-rose-50 text-rose-600', label: 'PDF' };
+            if (m.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif)$/.test(n)) return { icon: 'image', bg: 'bg-emerald-50 text-emerald-600', label: 'GAMBAR' };
+            if (m.startsWith('video/') || /\.(mp4|webm|mov)$/.test(n)) return { icon: 'film', bg: 'bg-purple-50 text-purple-600', label: 'VIDEO' };
+            if (m.startsWith('audio/') || /\.(mp3|wav|ogg)$/.test(n)) return { icon: 'music', bg: 'bg-amber-50 text-amber-600', label: 'AUDIO' };
+            if (n.endsWith('.doc') || n.endsWith('.docx')) return { icon: 'file-type-2', bg: 'bg-blue-50 text-blue-600', label: 'WORD' };
+            if (n.endsWith('.ppt') || n.endsWith('.pptx')) return { icon: 'presentation', bg: 'bg-orange-50 text-orange-600', label: 'PPT' };
+            return { icon: 'file', bg: 'bg-slate-100 text-slate-600', label: 'FILE' };
+        }
+
+        function renderModuleFiles(moduleId) {
+            const data = getUserData(currentUser.username);
+            const list = data.files[moduleId] || [];
+            const grid = document.getElementById('module-files-grid');
+            const empty = document.getElementById('module-empty-state');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(item => {
+                const info = getFileIconInfo(item);
+                const dateStr = new Date(item.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:border-brand-300 hover:shadow-md transition p-4 flex flex-col justify-between group relative">
+                        <div class="flex items-start justify-between gap-3">
+                            <button type="button" data-preview-id="${item.id}" class="flex items-start gap-3 text-left min-w-0 flex-1">
+                                <div class="w-11 h-11 rounded-xl ${info.bg} flex items-center justify-center shrink-0">
+                                    <i data-lucide="${info.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <span class="inline-block text-[10px] font-bold tracking-wider text-slate-400 uppercase">${info.label}</span>
+                                    <h4 class="text-sm font-bold text-slate-800 group-hover:text-brand-700 transition line-clamp-2 leading-snug">${escapeHTML(item.title)}</h4>
+                                </div>
+                            </button>
+
+                            <!-- Menu Titik Tiga (⋮) -->
+                            <div class="relative file-menu-wrapper shrink-0">
+                                <button type="button" data-menu-toggle="${item.id}" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition" aria-label="Menu opsi">
+                                    <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                                </button>
+                                <div id="file-menu-${item.id}" class="hidden file-action-dropdown action-menu absolute right-0 mt-1 w-36 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-30">
+                                    <button type="button" data-action-edit="${item.id}" class="w-full px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400"></i> Edit
+                                    </button>
+                                    <button type="button" data-action-download="${item.id}" class="w-full px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                                        <i data-lucide="download" class="w-3.5 h-3.5 text-slate-400"></i> Download
+                                    </button>
+                                    <button type="button" data-action-delete="${item.id}" class="w-full px-3 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                            <span>${item.type === 'file' ? formatBytes(item.size) : 'Tautan Eksternal'}</span>
+                            <span>${dateStr}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons({ nodes: [grid] });
+
+            // Bind card actions
+            grid.querySelectorAll('[data-menu-toggle]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = btn.getAttribute('data-menu-toggle');
+                    const menu = document.getElementById(`file-menu-${id}`);
+                    document.querySelectorAll('.file-action-dropdown').forEach(d => {
+                        if (d !== menu) d.classList.add('hidden');
+                    });
+                    menu.classList.toggle('hidden');
+                });
+            });
+
+            grid.querySelectorAll('[data-preview-id]').forEach(btn => {
+                btn.addEventListener('click', () => openFilePreview(moduleId, btn.getAttribute('data-preview-id')));
+            });
+
+            grid.querySelectorAll('[data-action-edit]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-action-edit');
+                    const item = list.find(f => f.id === id);
+                    if (!item) return;
+                    pendingRenameTarget = { moduleId, fileId: id };
+                    document.getElementById('rename-input').value = item.title;
+                    openModal('modal-rename');
+                });
+            });
+
+            grid.querySelectorAll('[data-action-download]').forEach(btn => {
+                btn.addEventListener('click', () => downloadOrOpenFile(moduleId, btn.getAttribute('data-action-download')));
+            });
+
+            grid.querySelectorAll('[data-action-delete]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-action-delete');
+                    const item = list.find(f => f.id === id);
+                    if (!item) return;
+                    pendingDeleteTarget = { moduleId, fileId: id, type: item.type };
+                    document.getElementById('confirm-text').textContent = `Yakin ingin menghapus "${item.title}"?`;
+                    openModal('modal-confirm');
+                });
+            });
+        }
+
+        async function downloadOrOpenFile(moduleId, fileId) {
+            const data = getUserData(currentUser.username);
+            const item = (data.files[moduleId] || []).find(f => f.id === fileId);
+            if (!item) return;
+
+            if (item.type === 'link') {
+                window.open(item.url, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            const record = await getBlobFromDB(fileId);
+            if (!record || !record.blob) {
+                showToast('Berkas tidak ditemukan di penyimpanan.', 'error');
+                return;
+            }
+            const url = URL.createObjectURL(record.blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = item.fileName || item.title;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        function getYouTubeEmbedUrl(url) {
+            try {
+                const u = new URL(url);
+                if (u.hostname.includes('youtu.be')) {
+                    return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
+                }
+                if (u.hostname.includes('youtube.com')) {
+                    const v = u.searchParams.get('v');
+                    if (v) return `https://www.youtube.com/embed/${v}`;
+                }
+            } catch {}
+            return null;
+        }
+
+        async function openFilePreview(moduleId, fileId) {
+            const data = getUserData(currentUser.username);
+            const item = (data.files[moduleId] || []).find(f => f.id === fileId);
+            if (!item) return;
+
+            document.getElementById('preview-title').textContent = item.title;
+            document.getElementById('preview-meta').textContent = item.type === 'file' ? `${item.fileName} • ${formatBytes(item.size)}` : item.url;
+            const body = document.getElementById('preview-body');
+            body.innerHTML = `<p class="text-xs text-slate-500">Memuat pratinjau...</p>`;
+            openModal('modal-preview');
+
+            const dlBtn = document.getElementById('preview-btn-download');
+            dlBtn.onclick = () => downloadOrOpenFile(moduleId, fileId);
+
+            if (item.type === 'link') {
+                const yt = getYouTubeEmbedUrl(item.url);
+                if (yt) {
+                    body.innerHTML = `<iframe src="${yt}" class="w-full aspect-video rounded-xl border-0 shadow-sm" allowfullscreen></iframe>`;
+                } else {
+                    body.innerHTML = `
+                        <div class="text-center p-8 bg-white rounded-2xl border border-slate-200 max-w-md">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="external-link" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-800 mb-1">Tautan Eksternal</h4>
+                            <p class="text-xs text-slate-500 break-all mb-4">${escapeHTML(item.url)}</p>
+                            <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">
+                                Buka Tautan di Tab Baru
+                            </a>
+                        </div>`;
+                    lucide.createIcons({ nodes: [body] });
+                }
+                return;
+            }
+
+            const record = await getBlobFromDB(fileId);
+            if (!record || !record.blob) {
+                body.innerHTML = `<p class="text-xs text-rose-600">Berkas tidak ditemukan di penyimpanan lokal.</p>`;
+                return;
+            }
+
+            const blobUrl = URL.createObjectURL(record.blob);
+            const m = (item.mimeType || '').toLowerCase();
+            const n = (item.fileName || '').toLowerCase();
+
+            if (m.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif)$/.test(n)) {
+                body.innerHTML = `<img src="${blobUrl}" alt="${escapeHTML(item.title)}" class="max-h-[70vh] rounded-xl shadow-md object-contain">`;
+            } else if (m.includes('pdf') || n.endsWith('.pdf')) {
+                body.innerHTML = `<iframe src="${blobUrl}" class="w-full h-[70vh] rounded-xl border border-slate-200 bg-white"></iframe>`;
+            } else if (m.startsWith('video/') || /\.(mp4|webm|mov)$/.test(n)) {
+                body.innerHTML = `<video src="${blobUrl}" controls class="w-full max-h-[70vh] rounded-xl shadow-md bg-black"></video>`;
+            } else if (m.startsWith('audio/') || /\.(mp3|wav|ogg)$/.test(n)) {
+                body.innerHTML = `
+                    <div class="w-full max-w-md bg-white p-6 rounded-2xl border border-slate-200 text-center">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="music" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800 mb-4">${escapeHTML(item.title)}</p>
+                        <audio src="${blobUrl}" controls class="w-full"></audio>
+                    </div>`;
+                lucide.createIcons({ nodes: [body] });
+            } else {
+                body.innerHTML = `
+                    <div class="text-center p-8 bg-white rounded-2xl border border-slate-200 max-w-md">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-800 mb-1">${escapeHTML(item.fileName)}</h4>
+                        <p class="text-xs text-slate-500 mb-4">Pratinjau langsung tidak tersedia untuk format dokumen ini. Silakan unduh untuk membukanya.</p>
+                        <button type="button" id="preview-fallback-dl" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">
+                            <i data-lucide="download" class="w-4 h-4"></i> Unduh Berkas
+                        </button>
+                    </div>`;
+                lucide.createIcons({ nodes: [body] });
+                document.getElementById('preview-fallback-dl').onclick = () => downloadOrOpenFile(moduleId, fileId);
+            }
+        }
+
+        /* -------------------- GLOBAL SEARCH -------------------- */
+        function renderSearchResults(query) {
+            const container = document.getElementById('global-search-results');
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Ketik kata kunci untuk mencari berkas di semua modul.</p>`;
+                return;
+            }
+            const data = getUserData(currentUser.username);
+            const results = [];
+            MODULES_CONFIG.filter(m => m.type === 'module').forEach(mod => {
+                (data.files[mod.id] || []).forEach(f => {
+                    if (f.title.toLowerCase().includes(q) || (f.fileName || '').toLowerCase().includes(q)) {
+                        results.push({ mod, file: f });
+                    }
+                });
+            });
+
+            if (results.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Tidak ada berkas yang cocok dengan "${escapeHTML(query)}".</p>`;
+                return;
+            }
+
+            container.innerHTML = results.map(r => `
+                <button type="button" data-search-mod="${r.mod.id}" data-search-file="${r.file.id}" class="w-full p-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between text-left transition">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-800 truncate">${escapeHTML(r.file.title)}</p>
+                        <p class="text-[11px] text-slate-400">${r.mod.label}</p>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+            `).join('');
+            lucide.createIcons({ nodes: [container] });
+
+            container.querySelectorAll('[data-search-mod]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modId = btn.getAttribute('data-search-mod');
+                    const fileId = btn.getAttribute('data-search-file');
+                    closeModal('modal-search');
+                    navigateTo(modId);
+                    setTimeout(() => openFilePreview(modId, fileId), 120);
+                });
+            });
+        }
+
+        /* -------------------- SETTINGS & ACCOUNT MIGRATION -------------------- */
+        function populateSettingsForm() {
+            document.getElementById('settings-fullname').value = currentUser.fullName;
+            document.getElementById('settings-username').value = currentUser.username;
+            document.getElementById('settings-password').value = currentUser.password;
+            settingsPhotoBase64 = currentUser.photo;
+            renderAvatarElement(document.getElementById('settings-avatar-preview'), currentUser.photo, currentUser.fullName);
+        }
+
+        async function handleSettingsSave(e) {
+            e.preventDefault();
+            const oldUsername = currentUser.username;
+            const newFullName = document.getElementById('settings-fullname').value.trim();
+            const newUsername = document.getElementById('settings-username').value.trim();
+            const newPassword = document.getElementById('settings-password').value;
+
+            if (!newFullName || !newUsername || !newPassword) {
+                showToast('Semua kolom wajib diisi.', 'error');
+                return;
+            }
+
+            // Migrasi kepemilikan data jika username berubah
+            if (newUsername !== oldUsername) {
+                const oldData = getUserData(oldUsername);
+                saveUserData(newUsername, oldData);
+                localStorage.removeItem(userMetaKey(oldUsername));
+                await migrateBlobsUsername(oldUsername, newUsername).catch(() => {});
+            }
+
+            currentUser = {
+                fullName: newFullName,
+                username: newUsername,
+                password: newPassword,
+                photo: settingsPhotoBase64
+            };
+            saveAccount(currentUser);
+            sessionStorage.setItem(SESSION_KEY, newUsername);
+            updateUserHeaderUI();
+            showToast('Perubahan profil & akun berhasil disimpan!');
+        }
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
